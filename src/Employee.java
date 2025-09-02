@@ -9,9 +9,9 @@ public abstract class Employee {
         this.id = id;
     }
 
-  //  public String getName() {
-     //   return name;
-  //  }
+    public String getName() {
+       return name;
+    }
 
     public int getId() {
         return id;
@@ -52,7 +52,7 @@ class PartTimeEmployee extends Employee{
     }
 }
 class PayRollSystem{
-    private ArrayList<Employee> employeeList;
+    private final ArrayList<Employee> employeeList;
 
     public PayRollSystem() {
         employeeList = new ArrayList<>();
@@ -72,6 +72,18 @@ class PayRollSystem{
                 employeeList.remove(employeeToRemove);
             }
         }
+        public void removeName(String name){
+        Employee employeeNameToRemove = null;
+        for (Employee employee:employeeList){
+            if(employee.getName() == name){
+                employeeNameToRemove = employee;
+                break;
+            }
+        }
+        if(employeeNameToRemove != null){
+            employeeList.remove(employeeNameToRemove);
+        }
+        }
 
     public void displayEmployee(){
         for (Employee employee :employeeList){
@@ -83,7 +95,7 @@ class Main{
     public static void main(String[] args) {
         PayRollSystem payRollSystem = new PayRollSystem();
         FullTimeEmployee emp1 = new FullTimeEmployee("vikas" ,1,70000.0);
-        PartTimeEmployee emp2 = new PartTimeEmployee("Mohit",2,40,100);
+        PartTimeEmployee emp2 = new PartTimeEmployee("Monit",2,40,100);
         payRollSystem.addEmployee(emp1);
         payRollSystem.addEmployee(emp2);
         System.out.println("Initial Employee detail");
@@ -91,7 +103,9 @@ class Main{
         System.out.println("Removing Employee");
         payRollSystem.removeEmployee(2);
         System.out.println("Remaining Employee details: ");
+        payRollSystem.removeName("Monit");
         payRollSystem.displayEmployee();
+
 
     }
 }
