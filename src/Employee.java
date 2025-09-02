@@ -75,7 +75,7 @@ class PayRollSystem{
         public void removeName(String name){
         Employee employeeNameToRemove = null;
         for (Employee employee:employeeList){
-            if(employee.getName() == name){
+            if(employee.getName().equals(name)){
                 employeeNameToRemove = employee;
                 break;
             }
