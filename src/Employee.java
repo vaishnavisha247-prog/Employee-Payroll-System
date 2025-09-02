@@ -1,17 +1,17 @@
 import java.util.ArrayList;
 
 public abstract class Employee {
-    private String name;
-    private int id;
+    private  final String  name;
+    private final int id;
 
     public Employee(String name, int id) {
         this.name = name;
         this.id = id;
     }
 
-    public String getName() {
-        return name;
-    }
+  //  public String getName() {
+     //   return name;
+  //  }
 
     public int getId() {
         return id;
@@ -24,7 +24,7 @@ public abstract class Employee {
     }
 }
 class FullTimeEmployee extends Employee{
-    private double monthlySalary;
+    private final double monthlySalary;
 
     public FullTimeEmployee(String name, int id ,double monthlySalary) {
         super(name,id);
@@ -37,8 +37,8 @@ class FullTimeEmployee extends Employee{
     }
 }
 class PartTimeEmployee extends Employee{
-    private  int hoursWorked;
-    private double hourlyRate;
+    private   final int hoursWorked;
+    private  final double hourlyRate;
 
     public PartTimeEmployee(String name, int id, int hoursWorked, double hourlyRate) {
         super(name, id);
